@@ -48,7 +48,7 @@ function grain(){var c=document.createElement('canvas');c.width=c.height=180;var
 function split(l){var o='';for(var i=0;i<l.length;i++){var c=l[i];if(c===' '){o+='<span class="sp"> </span>';continue}var e=esc(c);o+='<span class="ch"><i><u>'+e+'</u><u>'+e+'</u><u>'+e+'</u></i></span>'}return o}
 function panel(slug,i,N){var f=S[slug],st='--tf:'+f.tf+';--tw:'+f.tw+';--tt:'+f.tt+';--ti:'+(f.ti||'normal')+';--ts:'+f.ts;
  var m='';f.st.forEach(function(k){m+='<i data-src="'+U(slug,k)+'"></i>'});
- var t='';f.ln.forEach(function(l){t+='<span class="ln">'+split(l)+'</span>'});
+ var t='';f.ln.forEach(function(l){t+='<span class="ln">'+esc(l)+'</span>'});
  var tb='';f.tb.forEach(function(r){tb+='<div class="sx-r"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'});
  var rc='';if(f.aw){f.aw.forEach(function(a){rc+='<div class="sx-aw"><span class="lm">'+LF+LF+'</span><small>'+esc(a[0])+'</small><b>'+esc(a[1])+'</b></div>'})}
  else{rc='<div class="sx-aw"><small>Logline</small><b>“'+esc(f.tg)+'”</b></div><div class="sx-syn"><small>Synopsis</small><p>'+esc(f.syn)+'</p></div>'}
@@ -66,31 +66,30 @@ function init(){
  if(!document.getElementById('bt-sie-fonts')){var lk=document.createElement('link');lk.id='bt-sie-fonts';lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Archivo+Black&family=Cormorant+Garamond:ital,wght@1,500&family=Fredoka:wght@700&family=Libre+Caslon+Text:ital@0;1&family=Yellowtail&display=swap';document.head.appendChild(lk)}
  var R=document.createElement('div');R.className='bt-sie';R.style.setProperty('--gr','url('+grain()+')');
  var P=items.map(function(s,i){var p=document.createElement('div');p.className='sx-p';p.innerHTML=panel(s,i,N);p._s=s;p._i=i;p._m=[].slice.call(p.querySelectorAll('.sx-m i'));p._k=0;
-  p._c=p.querySelector('.sx-c');p._img=p.querySelector('.sx-m');p._ch=[].slice.call(p.querySelectorAll('.sx-t .ch i')).map(function(e,j){return {e:e,f:.55+((Math.sin((j+1)*12.9898+i*7.1)*43758.5453)%1+1)%1*.9,v:0}});R.appendChild(p);return p});
+  p._c=p.querySelector('.sx-c');p._img=p.querySelector('.sx-m');R.appendChild(p);return p});
  var hint=document.createElement('div');hint.className='sx-hint';hint.innerHTML='<span>'+(matchMedia('(hover:none)').matches?'Swipe up to browse':'Scroll or drag to browse')+'</span>';R.appendChild(hint);
  app.appendChild(R);
- var wb=null,snapTo=null,H=600,top0=96,ph=500,gap=14,mob=false,off=0,tgt=0,vel=0,last=0,cur=-1,raf=0,used=false,wheelT=0,timer=0,dragging=false,D=null;
- try{var sv=parseInt(sessionStorage.getItem('bt-sie-i'),10);if(sv>=0&&sv<N){off=tgt=sv}}catch(x){}
+ var offI=0,wb=null,snapTo=null,H=600,top0=96,ph=500,gap=14,mob=false,off=0,tgt=0,vel=0,last=0,cur=-1,raf=0,used=false,wheelT=0,timer=0,dragging=false,D=null;
+ try{var sv=parseInt(sessionStorage.getItem('bt-sie-i'),10);if(sv>=0&&sv<N){off=tgt=sv}}catch(x){}offI=off;
  function fit(){mob=innerWidth<768;var nv=document.querySelector('.bt-nav');top0=mob?((nv?nv.getBoundingClientRect().bottom:64)+4):Math.max(84,(nv?nv.offsetHeight:93)+2);
   ph=innerHeight-top0-(mob?64:58);gap=mob?10:14;H=ph+gap;R.style.setProperty('--ph',ph+'px');R.style.setProperty('--t0',top0+'px');go()}
  function wrap(d){d=((d%N)+N)%N;if(d>N/2)d-=N;return d}
  function load(p){if(p._ld)return;p._ld=1;p._m.forEach(function(e){var u=e.getAttribute('data-src');if(u)e.style.backgroundImage='url("'+u+'")'});if(!p.querySelector('.sx-m i.on'))p._m[0].classList.add('on')}
- function render(){var sp=Math.max(-1,Math.min(1,vel/26));
+ function render(){
   P.forEach(function(p){var d=wrap(p._i-off),ad=Math.abs(d),on=ad<1.75;
    if(on!==p._on){p._on=on;p.style.visibility=on?'':'hidden'}if(!on)return;if(ad<1.3)load(p);
-   var y=top0+d*H;p.style.transform='translate3d(0,'+y.toFixed(2)+'px,0)';
-   p._c.style.transform='translate3d(0,'+(d*H*.17).toFixed(2)+'px,0)';
-   p._img.style.transform='translate3d(0,'+(-d*H*.12).toFixed(2)+'px,0) scale(1.14)';
-   p.style.setProperty('--dim',Math.min(.7,ad*.85).toFixed(3));
-   p._ch.forEach(function(c){var g=sp*c.f;g=Math.max(-1,Math.min(1,g));c.v+=(g-c.v)*.18;if(Math.abs(c.v)<.002)c.v=0;c.e.style.transform='translate3d(0,'+(-33.333-c.v*33.333).toFixed(3)+'%,0)'})})}
+   p.style.transform='translate3d(0,'+(top0+d*H).toFixed(2)+'px,0)';
+   var lim=ph*.14,iy=wrap(off-offI)*H*.45-d*H*.12;iy=Math.max(-lim,Math.min(lim,iy));
+   p._img.style.transform='translate3d(0,'+iy.toFixed(2)+'px,0) scale(1.3)';
+   p.style.setProperty('--dim',Math.min(.7,ad*.85).toFixed(3))})}
  function idx(){return ((Math.round(off)%N)+N)%N}
  function step(){raf=0;var prev=off;
   if(!dragging){if(performance.now()-wheelT>160&&!D){if(wb!==null){var dd=tgt-wb;snapTo=Math.abs(dd)>.1?wb+(dd>0?1:-1)*Math.max(1,Math.round(Math.abs(dd)+.3)):wb;wb=null}var sn=snapTo!==null?snapTo:Math.round(tgt);tgt+= (sn-tgt)*.16;if(Math.abs(sn-tgt)<.0004){tgt=sn;snapTo=null}}off+=(tgt-off)*(D?.3:.085);if(Math.abs(tgt-off)<.0004)off=tgt}
-  vel+=(((off-prev)*H)-vel)*.35;
+  vel+=(((off-prev)*H)-vel)*.35;var di=wrap(off-offI);offI+=di*.075;if(Math.abs(wrap(off-offI))<.0003)offI=off;
   var i=idx();if(i!==cur){cur=i;activate()}
   render();
   var moving=Math.abs(tgt-off)>.0004||Math.abs(vel)>.05||dragging||(performance.now()-wheelT<200)||Math.abs(Math.round(tgt)-tgt)>.0004;
-  P.forEach(function(p){if(p._on)p._ch.forEach(function(c){if(c.v)moving=true})});
+  if(Math.abs(wrap(off-offI))>.0003)moving=true;
   if(moving)go()}
  function go(){if(!raf)raf=requestAnimationFrame(step)}
  function activate(){try{sessionStorage.setItem('bt-sie-i',cur)}catch(x){}
@@ -113,7 +112,7 @@ function init(){
   if(k==='ArrowDown'||k==='PageDown'||k==='ArrowRight')s=1;else if(k==='ArrowUp'||k==='PageUp'||k==='ArrowLeft')s=-1;else if(k==='Enter'){open(items[cur]);return}
   if(s){e.preventDefault();e.stopImmediatePropagation();tgt=Math.round(tgt)+s;wheelT=0;snapTo=null;wb=null;nudge();go()}},true);
  addEventListener('resize',fit);fit();cur=idx();activate();render();setTimeout(function(){P.forEach(load)},1800);
- var wasF=app.classList.contains('is-film');new MutationObserver(function(){var f=app.classList.contains('is-film');if(f===wasF)return;wasF=f;if(f){fit();vel=-60;go()}}).observe(app,{attributes:true,attributeFilter:['class']});
+ var wasF=app.classList.contains('is-film');new MutationObserver(function(){var f=app.classList.contains('is-film');if(f===wasF)return;wasF=f;if(f){fit();go()}}).observe(app,{attributes:true,attributeFilter:['class']});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
