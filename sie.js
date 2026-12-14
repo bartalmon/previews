@@ -55,7 +55,7 @@ function panel(slug,i,N){var f=S[slug],st='--tf:'+f.tf+';--tw:'+f.tw+';--tt:'+f.
  var no=(i+1<10?'0':'')+(i+1)+' / '+(N<10?'0':'')+N;
  return '<div class="sx-card"><div class="sx-m">'+m+'</div><div class="sx-g"></div><div class="sx-d"></div></div>'+
  '<div class="sx-c"><div class="sx-l"><div class="sx-tp">'+(f.top?(f.top[0]==='Winner'?laurel(f.top[1],f.top[0]):'<div class="sx-note"><small>'+esc(f.top[0])+'</small><b>'+esc(f.top[1])+'</b></div>'):'')+'<span class="sx-no">'+no+'</span></div>'+
- '<div class="sx-bt"><div class="sx-cat">'+esc(f.ty)+'</div><h2 class="sx-t" style=\''+st+'\'>'+t+'</h2>'+
+ '<div class="sx-bt"><div class="sx-cat">'+esc(f.ty)+'</div><h2 class="sx-t" aria-label="'+esc(f.n)+'" style=\''+st+'\'><span class="tw" aria-hidden="true">'+t+'</span></h2>'+
  '<div class="sx-tb">'+tb+'</div>'+(f.aw?'<p class="sx-tg">“'+esc(f.tg)+'”</p>':'')+'</div></div>'+
  '<div class="sx-rc">'+rc+'</div></div>'}
 
@@ -85,7 +85,7 @@ function init(){
    p._ch.forEach(function(c){var g=sp*c.f;g=Math.max(-1,Math.min(1,g));c.v+=(g-c.v)*.18;if(Math.abs(c.v)<.002)c.v=0;c.e.style.transform='translate3d(0,'+(-33.333-c.v*33.333).toFixed(3)+'%,0)'})})}
  function idx(){return ((Math.round(off)%N)+N)%N}
  function step(){raf=0;var prev=off;
-  if(!dragging){if(performance.now()-wheelT>160&&!D){var sn=Math.round(tgt);if(wb!==null){var dd=tgt-wb;sn=Math.abs(dd)>.1?wb+(dd>0?1:-1)*Math.max(1,Math.round(Math.abs(dd)+.3)):wb;wb=null;tgt=tgt}if(sn!==Math.round(tgt)||snapTo!==null){snapTo=sn}if(snapTo!==null)sn=snapTo;tgt+= (sn-tgt)*.16;if(Math.abs(sn-tgt)<.0004){tgt=sn;snapTo=null}}off+=(tgt-off)*(D?.3:.085);if(Math.abs(tgt-off)<.0004)off=tgt}
+  if(!dragging){if(performance.now()-wheelT>160&&!D){if(wb!==null){var dd=tgt-wb;snapTo=Math.abs(dd)>.1?wb+(dd>0?1:-1)*Math.max(1,Math.round(Math.abs(dd)+.3)):wb;wb=null}var sn=snapTo!==null?snapTo:Math.round(tgt);tgt+= (sn-tgt)*.16;if(Math.abs(sn-tgt)<.0004){tgt=sn;snapTo=null}}off+=(tgt-off)*(D?.3:.085);if(Math.abs(tgt-off)<.0004)off=tgt}
   vel+=(((off-prev)*H)-vel)*.35;
   var i=idx();if(i!==cur){cur=i;activate()}
   render();
