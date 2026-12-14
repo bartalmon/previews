@@ -85,7 +85,7 @@ function init(){
  function idx(){return ((Math.round(off)%N)+N)%N}
  var lastT=0;function E(k,f){return 1-Math.pow(1-k,f)}
  function step(now){raf=0;var prev=off,f=lastT?Math.min(4,Math.max(.25,(now-lastT)/16.667)):1;lastT=now;
-  if(!dragging){if(performance.now()-wheelT>130&&!D){if(wb!==null){var dd=tgt-wb;snapTo=Math.abs(dd)>.1?wb+(dd>0?1:-1)*Math.max(1,Math.round(Math.abs(dd)+.3)):wb;wb=null}var sn=snapTo!==null?snapTo:Math.round(tgt);tgt+=(sn-tgt)*E(.2,f);if(Math.abs(sn-tgt)<.0004){tgt=sn;snapTo=null}}off+=(tgt-off)*(D?1:E(.13,f));if(Math.abs(tgt-off)<.0004)off=tgt}
+  if(!dragging){if(performance.now()-wheelT>130&&!D){if(wb!==null){var dd=tgt-wb;snapTo=Math.abs(dd)*H>36?wb+(dd>0?1:-1)*Math.max(1,Math.round(Math.abs(dd)+.3)):wb;wb=null}var sn=snapTo!==null?snapTo:Math.round(tgt);tgt+=(sn-tgt)*E(.2,f);if(Math.abs(sn-tgt)<.0004){tgt=sn;snapTo=null}}off+=(tgt-off)*(D?1:E(.13,f));if(Math.abs(tgt-off)<.0004)off=tgt}
   vel+=(((off-prev)*H/f)-vel)*E(.35,f);var di=wrap(off-offI);offI+=di*E(.1,f);if(Math.abs(wrap(off-offI))<.0003)offI=off;
   var i=idx();if(i!==cur){cur=i;activate()}
   render();
