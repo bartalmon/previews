@@ -75,7 +75,7 @@ function init(){
   ph=innerHeight-top0-(mob?64:58);gap=mob?10:14;H=ph+gap;R.style.setProperty('--ph',ph+'px');R.style.setProperty('--t0',top0+'px');go()}
  function wrap(d){d=((d%N)+N)%N;if(d>N/2)d-=N;return d}
  function load(p){if(p._ld)return;p._ld=1;p._m.forEach(function(e){var u=e.getAttribute('data-src');if(u)e.style.backgroundImage='url("'+u+'")'})}
- function render(){var sp=Math.max(-1,Math.min(1,vel/38));
+ function render(){var sp=Math.max(-1,Math.min(1,vel/26));
   P.forEach(function(p){var d=wrap(p._i-off),ad=Math.abs(d),on=ad<1.75;
    if(on!==p._on){p._on=on;p.style.visibility=on?'':'hidden'}if(!on)return;if(ad<1.3)load(p);
    var y=top0+d*H;p.style.transform='translate3d(0,'+y.toFixed(2)+'px,0)';
@@ -85,7 +85,7 @@ function init(){
    p._ch.forEach(function(c){var g=sp*c.f;g=Math.max(-1,Math.min(1,g));c.v+=(g-c.v)*.18;if(Math.abs(c.v)<.002)c.v=0;c.e.style.transform='translate3d(0,'+(-33.333-c.v*33.333).toFixed(3)+'%,0)'})})}
  function idx(){return ((Math.round(off)%N)+N)%N}
  function step(){raf=0;var prev=off;
-  if(!dragging){if(performance.now()-wheelT>160&&!D){var sn=Math.round(tgt);tgt+= (sn-tgt)*.16;if(Math.abs(sn-tgt)<.0004)tgt=sn}off+=(tgt-off)*.14;if(Math.abs(tgt-off)<.0004)off=tgt}
+  if(!dragging){if(performance.now()-wheelT>160&&!D){var sn=Math.round(tgt);tgt+= (sn-tgt)*.16;if(Math.abs(sn-tgt)<.0004)tgt=sn}off+=(tgt-off)*(D?.3:.085);if(Math.abs(tgt-off)<.0004)off=tgt}
   vel+=(((off-prev)*H)-vel)*.35;
   var i=idx();if(i!==cur){cur=i;activate()}
   render();
@@ -112,7 +112,7 @@ function init(){
  addEventListener('keydown',function(e){if(!app.classList.contains('is-film')||/input|textarea/i.test((e.target.tagName||'')))return;var k=e.key,s=0;
   if(k==='ArrowDown'||k==='PageDown'||k==='ArrowRight')s=1;else if(k==='ArrowUp'||k==='PageUp'||k==='ArrowLeft')s=-1;else if(k==='Enter'){open(items[cur]);return}
   if(s){e.preventDefault();e.stopImmediatePropagation();tgt=Math.round(tgt)+s;wheelT=0;nudge();go()}},true);
- addEventListener('resize',fit);fit();cur=idx();activate();render();
+ addEventListener('resize',fit);fit();cur=idx();activate();render();setTimeout(function(){P.forEach(load)},1800);
  var wasF=app.classList.contains('is-film');new MutationObserver(function(){var f=app.classList.contains('is-film');if(f===wasF)return;wasF=f;if(f){fit();vel=-60;go()}}).observe(app,{attributes:true,attributeFilter:['class']});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
