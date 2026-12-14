@@ -74,7 +74,7 @@ function init(){
  function fit(){mob=innerWidth<768;var nv=document.querySelector('.bt-nav');top0=mob?((nv?nv.getBoundingClientRect().bottom:64)+4):Math.max(84,(nv?nv.offsetHeight:93)+2);
   ph=innerHeight-top0-(mob?64:58);gap=mob?10:14;H=ph+gap;R.style.setProperty('--ph',ph+'px');R.style.setProperty('--t0',top0+'px');go()}
  function wrap(d){d=((d%N)+N)%N;if(d>N/2)d-=N;return d}
- function load(p){if(p._ld)return;p._ld=1;p._m.forEach(function(e){var u=e.getAttribute('data-src');if(u)e.style.backgroundImage='url("'+u+'")'})}
+ function load(p){if(p._ld)return;p._ld=1;p._m.forEach(function(e){var u=e.getAttribute('data-src');if(u)e.style.backgroundImage='url("'+u+'")'});if(!p.querySelector('.sx-m i.on'))p._m[0].classList.add('on')}
  function render(){var sp=Math.max(-1,Math.min(1,vel/26));
   P.forEach(function(p){var d=wrap(p._i-off),ad=Math.abs(d),on=ad<1.75;
    if(on!==p._on){p._on=on;p.style.visibility=on?'':'hidden'}if(!on)return;if(ad<1.3)load(p);
@@ -95,7 +95,7 @@ function init(){
  function go(){if(!raf)raf=requestAnimationFrame(step)}
  function activate(){try{sessionStorage.setItem('bt-sie-i',cur)}catch(x){}
   P.forEach(function(p,j){if(j===cur)p.setAttribute('data-cursor','watch');else p.removeAttribute('data-cursor')});show(P[cur])}
- function show(p){P.forEach(function(q){if(q!==p)q._m.forEach(function(e){e.classList.remove('on')})});load(p);var e=p._m[p._k%p._m.length];if(!e.classList.contains('on')){void e.offsetWidth;e.classList.add('on')}
+ function show(p){load(p);var e=p._m[p._k%p._m.length];if(!e.classList.contains('on')){void e.offsetWidth;e.classList.add('on')}
   clearInterval(timer);timer=setInterval(function(){if(document.hidden||!app.classList.contains('is-film'))return;var q=P[cur];q._k++;var a=q._m,n=a[q._k%a.length];a.forEach(function(x){if(x!==n)x.classList.remove('on')});void n.offsetWidth;n.classList.add('on')},5200)}
  function nudge(){if(!used){used=true;R.classList.add('used')}}
  R.addEventListener('wheel',function(e){if(!app.classList.contains('is-film'))return;e.preventDefault();var dy=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(e.deltaMode===1)dy*=36;else if(e.deltaMode===2)dy*=innerHeight;
